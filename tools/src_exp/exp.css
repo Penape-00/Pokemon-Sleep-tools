@@ -1,16 +1,11 @@
 /* ================================
    全体設定
 ================================ */
-body {
-  font-family: sans-serif;
-  background: #a9a9a9;
-  padding: 16px;
-  padding-top: 30px;
-  margin: 0;
-}
 
-h1 {
-  margin-bottom: 20px;
+@media (max-width: 600px) {
+  h1 {
+    font-size: 24px;
+  }
 }
 
 h2 {
@@ -24,7 +19,7 @@ h2 {
    セクション
 ================================ */
 .section-block {
-  background: #f5f5f5;
+  background: var(--color-base-section);
   padding: 16px;
   margin-bottom: 20px;
   border-radius: 8px;
@@ -56,108 +51,6 @@ button {
   padding: 8px;
   box-sizing: border-box;
   font-size: 16px;
-}
-
-/* ================================
-   固定ヘッダー
-================================ */
-.header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 40px;
-  background: #4CAF50;
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 16px;
-  z-index: 2000;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.5);
-}
-
-.menu-icon {
-  font-size: 28px;
-  cursor: pointer;
-  margin-right: 8px;
-}
-
-.header-title {
-  font-size: 20px;
-  font-weight: bold;
-}
-
-/* ================================
-   スライドメニュー
-================================ */
-.side-menu {
-  position: fixed;
-  top: 0;
-  right: -220px;
-  width: 220px;
-  height: 100%;
-  background: #e8f5e9;
-  box-shadow: -2px 0 6px rgba(0,0,0,0.2);
-  padding-top: 30px;
-  transition: right 0.3s ease;
-  z-index: 2500;
-  border-radius: 12px 0 0 12px;
-  display: flex;
-  flex-direction: column;
-}
-
-.side-menu.open {
-  right: 0;
-}
-
-.side-menu a {
-  display: block;
-  padding: 14px;
-  font-size: 16px;
-  color: #2e7d32;
-  text-decoration: none;
-  border-bottom: 1px solid #c8e6c9;
-}
-
-.side-menu a:hover {
-  background: #c8e6c9;
-}
-
-.menu-header {
-  font-size: 20px;
-  font-weight: bold;
-  padding: 16px;
-  color: #1b5e20;
-  border-bottom: 2px solid #a5d6a7;
-}
-
-.side-menu .menu-bottom {
-  margin-top: auto;
-  border-top: 2px solid #a5d6a7;
-  padding: 16px;
-}
-
-.side-menu .menu-bottom a {
-  font-size: 16px;
-  font-weight: bold;
-  color: #1b5e20;
-}
-
-/* メニュー展開時の背景 */
-.overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0,0,0,0.4);
-  display: none;
-  z-index: 2400;
-}
-
-.overlay.show {
-  display: block;
 }
 
 /* ============================================================
@@ -350,7 +243,45 @@ button {
   font-size: 16px;
 }
 
-/* ------------------------
+/* ================================
+   結果グリッド
+================================ */
+
+/* 旧テーブル指定は不要 */
+#resultTable {
+  margin-top: 12px;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--color-table-border);
+}
+
+.result-label,
+.result-value {
+  padding: 10px;
+  border-bottom: 1px solid var(--color-table-border-sub);
+}
+
+.result-label {
+  background: var(--color-table-left-bg);
+  color: var(--color-table-left-text);
+  font-weight: bold;
+  border-right: 1px solid var(--color-table-border);
+}
+
+.result-value {
+  background: var(--color-table-right-bg);
+  color: var(--color-table-right-text);
+}
+
+/* 最終行の下線を消す */
+.result-grid > *:nth-last-child(-n+2) {
+  border-bottom: none;
+}
+
+/* ================================
    所持数差分の色分け
 ================================ */
 .status-positive {
@@ -376,20 +307,33 @@ button {
 
 .breakdown-table th,
 .breakdown-table td {
-  border: 1px solid #ddd;
+  border: 1px solid var(--color-table-border-sub);
   padding: 6px 8px;
   text-align: center;
 }
 
 .breakdown-table th {
-  background: #f0f0f0;
-  color: #333;
+  position: sticky;
+  top: -1px;
+  z-index: 10;
+  background: #6a5e55;
+  color: var(--color-table-left-text);
   font-weight: 700;
 }
 
-/* 横幅が狭いときにスクロールさせる */
+.breakdown-table td {
+  background: var(--color-table-right-bg);
+  color: var(--color-table-right-text);
+}
+
+.breakdown-table tr:nth-child(even) td {
+  background: #f7f2e9;
+}
+
 #breakdownContainer {
   overflow-x: auto;
+  overflow-y: auto;
+  max-height: 300px;
 }
 
 /* ================================
@@ -417,7 +361,7 @@ button {
    結果表示
 ================================ */
 .results {
-  background: #dcdcdc;
+  background: var(--color-base-section);
   padding: 16px;
   border-radius: 8px;
   border: 1px solid #ccc;
@@ -445,6 +389,21 @@ th {
   font-size: 12px;
   color: #666;
   margin-top: 8px;
+}
+
+/* ================================
+   breakdownテーブルの小調整
+================================ */
+@media (min-width: 769px) {
+  .breakdown-table {
+      table-layout: fixed;
+      width: 100%;
+  }
+
+  .breakdown-table th,
+  .breakdown-table td {
+      width: auto;
+  }
 }
 
 /* ================================
