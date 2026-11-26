@@ -1,223 +1,375 @@
-// Expシミュレーター ver3.0.0
+/* ==========================================================
+   共通データ取得
+========================================================== */
 
-// ▼ EXPテーブル・性格・ポケモン倍率は expTable.js を前提
-
+// EXPテーブル取得
 function getExpTableForPokemon() {
   const select = document.getElementById("pokemonSelect");
-  const mult = Number(select.options[select.selectedIndex]?.dataset?.multiplier) || 1.0;
+  const multiplier = Number(select.options[select.selectedIndex]?.dataset?.multiplier) || 1.0;
 
-  if (mult === 1.5) return expTables.x1_5;
-  if (mult === 1.8) return expTables.x1_8;
-  if (mult === 2.2) return expTables.x2_2;
-  return expTables.base;
+  const tableMap = {
+    1.5: expTables.x1_5,
+    1.8: expTables.x1_8,
+    2.2: expTables.x2_2
+  };
+
+  return tableMap[multiplier] || expTables.base;
 }
 
+// 性格補正取得
 function getNatureBonus() {
-  const sel = document.getElementById("natureSelect");
-  return Number(sel.options[sel.selectedIndex]?.dataset?.bonus) || 1.0;
-}
-
-// ▼ ポケモンセレクト生成
-function populatePokemonSelect() {
-  const select = document.getElementById("pokemonSelect");
-  select.innerHTML = "";
-
-  const other = document.createElement("option");
-  other.value = "other";
-  other.textContent = "その他";
-  other.dataset.multiplier = 1.0;
-  select.appendChild(other);
-
-  Object.keys(pokemonGroups).forEach(groupName => {
-    if (groupName === "single") return;
-
-    const optgroup = document.createElement("optgroup");
-    optgroup.label = groupName;
-
-    const group = pokemonGroups[groupName] || [];
-    group.forEach(p => {
-      const op = document.createElement("option");
-      op.value = p.value;
-      op.textContent = p.label;
-      op.dataset.multiplier = p.multiplier;
-      optgroup.appendChild(op);
-    });
-
-    select.appendChild(optgroup);
-  });
-}
-
-// ▼ 性格セレクト生成
-function populateNatureSelect() {
   const select = document.getElementById("natureSelect");
+
+  return Number(
+    select.options[select.selectedIndex]?.dataset?.bonus
+  ) || 1.0;
+}
+
+/* ==========================================================
+   セレクト生成
+========================================================== */
+
+// 共通 optgroup セレクト生成
+function populateGroupedSelect(
+  selectId,
+  groups,
+  defaultLabel,
+  datasetKey,
+  defaultValue
+) {
+  const select = document.getElementById(selectId);
   select.innerHTML = "";
 
-  const other = document.createElement("option");
-  other.value = "other";
-  other.textContent = "その他";
-  other.dataset.bonus = 1.00;
-  select.appendChild(other);
+  const defaultOption = document.createElement("option");
+  defaultOption.value = "other";
+  defaultOption.textContent = defaultLabel;
+  defaultOption.dataset[datasetKey] = defaultValue;
 
-  Object.keys(natureGroups).forEach(groupName => {
+  select.appendChild(defaultOption);
+
+  Object.keys(groups).forEach(groupName => {
+
     if (groupName === "single") return;
 
     const optgroup = document.createElement("optgroup");
     optgroup.label = groupName;
 
-    const group = natureGroups[groupName] || [];
-    group.forEach(n => {
-      const op = document.createElement("option");
-      op.value = n.value;
-      op.textContent = n.label;
-      op.dataset.bonus = n.bonus;
-      optgroup.appendChild(op);
+    (groups[groupName] || []).forEach(item => {
+
+      const option = document.createElement("option");
+
+      option.value = item.value;
+      option.textContent = item.label;
+      option.dataset[datasetKey] =
+        item[datasetKey];
+
+      optgroup.appendChild(option);
     });
 
     select.appendChild(optgroup);
   });
 }
 
-// ▼ 目標レベル制御
+// ポケモン生成
+function populatePokemonSelect() {
+  populateGroupedSelect(
+    "pokemonSelect",
+    pokemonGroups,
+    "その他",
+    "multiplier",
+    1.0
+  );
+}
+
+// 性格生成
+function populateNatureSelect() {
+  populateGroupedSelect(
+    "natureSelect",
+    natureGroups,
+    "その他",
+    "bonus",
+    1.0
+  );
+}
+
+/* ==========================================================
+   目標レベル制御
+========================================================== */
+
 function setupTargetLevelControl() {
-  const sel = document.getElementById("targetLevelSelect");
+
+  const select = document.getElementById("targetLevelSelect");
   const input = document.getElementById("targetLevel");
 
-  function syncFromSelect() {
-    if (sel.value === "custom") {
-      input.style.display = "block";
-      input.disabled = false;
-      input.focus();
+  function syncTargetLevelInput() {
+
+    const isCustom =
+      select.value === "custom";
+
+    input.style.display =
+      isCustom ? "block" : "none";
+
+    input.disabled = !isCustom;
+
+    if (!isCustom) {
+      input.value = select.value;
     } else {
-      input.style.display = "none";
-      input.disabled = true;
-      input.value = sel.value;
+      input.focus();
     }
   }
 
-  sel.addEventListener("change", syncFromSelect);
-  syncFromSelect();
+  select.addEventListener(
+    "change",
+    syncTargetLevelInput
+  );
+
+  syncTargetLevelInput();
 }
 
 function getTargetLevel() {
-  const sel = document.getElementById("targetLevelSelect");
+
+  const select = document.getElementById("targetLevelSelect");
   const input = document.getElementById("targetLevel");
-  if (sel.value === "custom") {
-    const v = Number(input.value);
-    if (!Number.isFinite(v)) return null;
-    return Math.max(1, Math.min(70, Math.floor(v)));
+
+  if (select.value !== "custom") {
+    return Number(select.value);
   }
-  return Number(sel.value);
+
+  const level = Number(input.value);
+
+  if (!Number.isFinite(level)) {
+    return null;
+  }
+
+  return Math.max(
+    1,
+    Math.min(70, Math.floor(level))
+  );
 }
 
-// ▼ 現在レベル → 次レベルまでの必要EXPを更新
+/* ==========================================================
+   共通データ取得
+========================================================== */
+
+function getBaseInputData() {
+  return {
+    currentLv: Number(document.getElementById("currentLevel").value),
+    remainingExp: Number(document.getElementById("currentExp").value || 0),
+    targetLv: getTargetLevel(),
+    natureBonus: getNatureBonus(),
+    table: getExpTableForPokemon()
+  };
+}
+
+/* ==========================================================
+   EXP自動入力
+========================================================== */
+
 function updateRemainingExp() {
-  const lv = Number(document.getElementById("currentLevel").value);
+  const level = Number(document.getElementById("currentLevel").value);
   const table = getExpTableForPokemon();
-  const nextExp = table[lv] ?? 0;
-  document.getElementById("currentExp").value = nextExp;
+  document.getElementById("currentExp").value = table[level] ?? 0;
 }
 
-// ▼ モード取得
+/* ==========================================================
+   モード切り替え
+========================================================== */
+
 function getSelectedMode() {
-  const btn = document.querySelector(".mode-buttons button.active");
-  return btn ? btn.dataset.mode : "candy";
+  const activeButton =
+    document.querySelector(".mode-buttons button.active");
+
+  return activeButton?.dataset.mode || "candy";
+}
+
+function switchMode(mode) {
+
+  document
+    .querySelectorAll(".mode-buttons button")
+    .forEach(button => {
+      button.classList.toggle(
+        "active",
+        button.dataset.mode === mode
+      );
+    });
+
+  document
+    .querySelectorAll(".mode-panel")
+    .forEach(panel => {
+      panel.style.display =
+        panel.id === `mode-${mode}`
+          ? "block"
+          : "none";
+    });
 }
 
 function setupModeButtons() {
-  const buttons = document.querySelectorAll(".mode-buttons button");
-  const panels = document.querySelectorAll(".mode-panel");
 
-  buttons.forEach(btn => {
-    btn.addEventListener("click", () => {
-      const mode = btn.dataset.mode;
+  document
+    .querySelectorAll(".mode-buttons button")
+    .forEach(button => {
 
-      buttons.forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-
-      panels.forEach(p => {
-        p.style.display = p.id === `mode-${mode}` ? "block" : "none";
+      button.addEventListener("click", () => {
+        switchMode(button.dataset.mode);
       });
+
     });
-  });
 }
 
-// ▼ アメ1個あたりのEXP
+/* ==========================================================
+   アメEXP計算
+========================================================== */
+
 function getBaseCandyExp(level) {
+
   if (level <= 24) return 40;
   if (level <= 29) return 35;
+
   return 25;
 }
 
 function getCandyExp(level, natureBonus) {
-  return Math.round(getBaseCandyExp(level) * natureBonus);
+  return Math.round(
+    getBaseCandyExp(level) * natureBonus
+  );
 }
 
 function applyCandyBoost(exp, boostType) {
-  if (boostType === "mini") return exp * 2;
-  if (boostType === "full") return exp * 2;
-  return exp;
+
+  const boostMap = {
+    none: 1,
+    mini: 2,
+    full: 2
+  };
+
+  return exp * (boostMap[boostType] || 1);
 }
 
-function getCandyExpPerUse(level, natureBonus, boostType) {
-  return applyCandyBoost(getCandyExp(level, natureBonus), boostType);
+function getCandyExpPerUse(
+  level,
+  natureBonus,
+  boostType
+) {
+  return applyCandyBoost(
+    getCandyExp(level, natureBonus),
+    boostType
+  );
 }
 
-// ▼ アメ進行シミュレーション（累計EXPはテーブルベース）
-function simulateCandyProgress(currentLv, remainingExp, targetLv, natureBonus, candyBoost) {
-  const table = getExpTableForPokemon();
+function getCandyShardCost(
+  level,
+  boostType
+) {
 
-  let lv = currentLv;
+  let shardCost =
+    shardTable[level] ?? 0;
+
+  if (boostType === "mini") {
+    shardCost *= 4;
+  }
+
+  if (boostType === "full") {
+    shardCost *= 5;
+  }
+
+  return shardCost;
+}
+
+/* ==========================================================
+   アメ進行シミュレーション
+========================================================== */
+
+function simulateCandyProgress(
+  currentLv,
+  remainingExp,
+  targetLv,
+  natureBonus,
+  candyBoost
+) {
+
+  const table =
+    getExpTableForPokemon();
+
+  let level = currentLv;
   let expLeft = remainingExp;
+
   let candyCount = 0;
   let shardTotal = 0;
-
-  // ★ 累計EXPは「remainingExp」からスタート（ここは正しい）
   let cumulativeExp = remainingExp;
 
   const breakdown = [];
 
-  while (lv < targetLv) {
-    const candyExp = getCandyExpPerUse(lv, natureBonus, candyBoost);
+  while (level < targetLv) {
 
-    let shardCost = shardTable[lv] ?? 0;
-    if (candyBoost === "mini") shardCost *= 4;
-    if (candyBoost === "full") shardCost *= 5;
+    const candyExp =
+      getCandyExpPerUse(
+        level,
+        natureBonus,
+        candyBoost
+      );
+
+    const shardCost =
+      getCandyShardCost(
+        level,
+        candyBoost
+      );
 
     expLeft -= candyExp;
+
     candyCount++;
     shardTotal += shardCost;
 
-    if (expLeft <= 0) {
-
-      // ★ 最初のレベルアップ時は table[currentLv] を加算しない
-      if (lv !== currentLv) {
-        cumulativeExp += table[lv] ?? 0;
-      }
-
-      lv++;
-
-      breakdown.push({
-        levelToReach: lv,
-        candySoFar: candyCount,
-        shardsSoFar: shardTotal,
-        cumulativeExp: cumulativeExp
-      });
-
-      if (lv >= targetLv) break;
-
-      const overflow = Math.abs(expLeft);
-      expLeft = (table[lv] ?? 0) - overflow;
+    if (expLeft > 0) {
+      continue;
     }
+
+    // 最初のレベルだけ currentExp を使用
+    if (level !== currentLv) {
+      cumulativeExp += table[level] ?? 0;
+    }
+
+    level++;
+
+    breakdown.push({
+      levelToReach: level,
+      candySoFar: candyCount,
+      shardsSoFar: shardTotal,
+      cumulativeExp
+    });
+
+    if (level >= targetLv) {
+      break;
+    }
+
+    const overflow =
+      Math.abs(expLeft);
+
+    expLeft =
+      (table[level] ?? 0) - overflow;
   }
 
-  return {
-    totalCandy: candyCount,
-    totalShards: shardTotal,
-    breakdown
-  };
+  return { totalCandy: candyCount, totalShards: shardTotal, breakdown };
 }
 
-// ▼ おひるね島計算
+/* ==========================================================
+   おひるね島計算
+========================================================== */
+
+function calculateNapDays(requiredExp, dailyExp) {
+  const halfExpLimit = dailyExp * 3;
+  const sevenDayLimit = dailyExp * 7;
+
+  if (requiredExp <= halfExpLimit) {
+    return Math.ceil(requiredExp / (dailyExp / 2));
+  }
+
+  if (requiredExp <= sevenDayLimit) {
+    return 7;
+  }
+
+  return Math.ceil(requiredExp / dailyExp);
+}
+
 function calculateNapMode(currentLv, remainingExp, targetLv, natureBonus, ticketOn) {
   const table = getExpTableForPokemon();
 
@@ -226,44 +378,31 @@ function calculateNapMode(currentLv, remainingExp, targetLv, natureBonus, ticket
     totalExp += table[lv] ?? 0;
   }
 
-  const nature = natureBonus > 1 ? natureBonus : 1.0;
-  const ticketExp = ticketOn ? 450 : 0;
+  const dailyExp = (150 + (ticketOn ? 450 : 0)) * (natureBonus > 1 ? natureBonus : 1.0);
+  const days = calculateNapDays(totalExp, dailyExp);
 
-  const expPerDayNormal = (150 + ticketExp) * nature;
-  const expPerDayPenalty = (75 + ticketExp * 0.5) * nature;
-
-  let days = Math.ceil(totalExp / expPerDayNormal);
-  if (days < 7) days = Math.ceil(totalExp / expPerDayPenalty);
-
-  // ★ 累計EXPは remainingExp からスタート
   let cumulativeExp = remainingExp;
   const breakdown = [];
 
   for (let lv = currentLv; lv < targetLv; lv++) {
-
-    // ★ 最初のレベルアップ時は table[currentLv] を加算しない
     if (lv !== currentLv) {
       cumulativeExp += table[lv] ?? 0;
     }
 
-    let needDays = Math.ceil(cumulativeExp / expPerDayNormal);
-    if (needDays < 7) needDays = Math.ceil(cumulativeExp / expPerDayPenalty);
-
     breakdown.push({
       levelToReach: lv + 1,
-      cumulativeExp: cumulativeExp,
-      days: needDays
+      cumulativeExp,
+      days: calculateNapDays(cumulativeExp, dailyExp)
     });
   }
 
-  return {
-    totalExp,
-    days,
-    breakdown
-  };
+  return { totalExp, days, breakdown };
 }
 
-// ▼ 睡眠モード計算
+/* ==========================================================
+   睡眠計算
+========================================================== */
+
 function calculateSleepMode(currentLv, remainingExp, targetLv, natureBonus, sleepExp, sleepBonus) {
   const table = getExpTableForPokemon();
 
@@ -272,287 +411,418 @@ function calculateSleepMode(currentLv, remainingExp, targetLv, natureBonus, slee
     totalExp += table[lv] ?? 0;
   }
 
-  let sleepExpPerDay = sleepExp * (1 + sleepBonus * 0.14);
-  sleepExpPerDay *= natureBonus;
-  sleepExpPerDay = Math.round(sleepExpPerDay);
+  const sleepExpPerDay = Math.round(
+    sleepExp * (1 + sleepBonus * 0.14) * natureBonus
+  );
 
-  let days = sleepExpPerDay > 0 ? Math.ceil(totalExp / sleepExpPerDay) + "日" : "計算不可（睡眠EXPが0）";
+  const days =
+    sleepExpPerDay > 0
+      ? `${Math.ceil(totalExp / sleepExpPerDay)}日`
+      : "計算不可（睡眠EXPが0）";
 
-  // ★ 累計EXPは remainingExp からスタート
   let cumulativeExp = remainingExp;
   const breakdown = [];
 
   for (let lv = currentLv; lv < targetLv; lv++) {
-
-    // ★ 最初のレベルアップ時は table[currentLv] を加算しない
     if (lv !== currentLv) {
       cumulativeExp += table[lv] ?? 0;
     }
 
-    let needDays = sleepExpPerDay > 0
-      ? Math.ceil(cumulativeExp / sleepExpPerDay) + "日"
-      : "計算不可";
-
     breakdown.push({
       levelToReach: lv + 1,
-      cumulativeExp: cumulativeExp,
-      days: needDays
+      cumulativeExp,
+      days:
+        sleepExpPerDay > 0
+          ? `${Math.ceil(cumulativeExp / sleepExpPerDay)}日`
+          : "計算不可"
     });
   }
 
-  return {
-    totalExp,
-    days,
-    breakdown
-  };
+  return { totalExp, days, breakdown };
 }
 
-// ▼ メイン計算
+/* ==========================================================
+   結果表示
+========================================================== */
+
+function showResults(html) {
+  document.getElementById("resultTable").innerHTML = html;
+  document.getElementById("resultNote").style.display = "block";
+
+  const resultsSection =
+    document.getElementById("resultsSection");
+
+  const wasHidden =
+    resultsSection.style.display === "none";
+
+  resultsSection.style.display = "block";
+
+  if (wasHidden) {
+    resultsSection.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }
+}
+
+/* ==========================================================
+   Breakdown表示
+========================================================== */
+
+function renderCandyBreakdown(breakdown) {
+
+  if (!breakdown?.length) {
+    hideBreakdown();
+    return;
+  }
+
+  const container =
+    document.getElementById("breakdownContainer");
+
+  const details =
+    document.getElementById("breakdownDetails");
+
+  let html = `
+    <table class="breakdown-table">
+      <tr>
+        <th>到達レベル</th>
+        <th>アメ数</th>
+        <th>ゆめのかけら</th>
+        <th>累計EXP</th>
+      </tr>
+  `;
+
+  breakdown.forEach(row => {
+    html += `
+      <tr>
+        <td>${row.levelToReach}</td>
+        <td>${row.candySoFar}</td>
+        <td>${row.shardsSoFar}</td>
+        <td>${row.cumulativeExp}</td>
+      </tr>
+    `;
+  });
+
+  html += "</table>";
+
+  container.innerHTML = html;
+  details.style.display = "block";
+  details.open = false;
+}
+
+function renderSimpleBreakdown(breakdown) {
+
+  if (!breakdown?.length) {
+    hideBreakdown();
+    return;
+  }
+
+  const container =
+    document.getElementById("breakdownContainer");
+
+  const details =
+    document.getElementById("breakdownDetails");
+
+  let html = `
+    <table class="breakdown-table">
+      <tr>
+        <th>到達レベル</th>
+        <th>累計EXP</th>
+        <th>日数</th>
+      </tr>
+  `;
+
+  breakdown.forEach(row => {
+    html += `
+      <tr>
+        <td>${row.levelToReach}</td>
+        <td>${row.cumulativeExp}</td>
+        <td>${row.days}</td>
+      </tr>
+    `;
+  });
+
+  html += "</table>";
+
+  container.innerHTML = html;
+  details.style.display = "block";
+  details.open = false;
+}
+
+function hideBreakdown() {
+  document.getElementById("breakdownContainer").innerHTML = "";
+  document.getElementById("breakdownDetails").style.display = "none";
+}
+
+/* ==========================================================
+   結果グリッド生成
+========================================================== */
+
+function createResultGrid(items) {
+  return `
+    <div class="result-grid">
+      ${items.map(item => `
+        <div class="result-label">${item.label}</div>
+        <div class="result-value ${item.className || ""}">
+          ${item.value}
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+/* ==========================================================
+   メイン計算
+========================================================== */
+
 function calculateExp() {
-  const currentLv = Number(document.getElementById("currentLevel").value);
-  const remainingExp = Number(document.getElementById("currentExp").value || 0);
-  const targetLv = getTargetLevel();
+
+  const {
+    currentLv,
+    remainingExp,
+    targetLv,
+    natureBonus,
+    table
+  } = getBaseInputData();
 
   if (!targetLv) {
     alert("目標レベルを正しく入力してください。");
     return;
   }
 
-  const natureBonus = getNatureBonus();
-  const table = getExpTableForPokemon();
-
   if (currentLv >= targetLv) {
     document.getElementById("resultTable").innerHTML =
-      "<tr><td colspan='2'>エラー：現在のレベルが目標レベル以上です。</td></tr>";
+      "エラー：現在のレベルが目標レベル以上です。";
+
     document.getElementById("resultNote").style.display = "none";
-    document.getElementById("breakdownDetails").style.display = "none";
+    hideBreakdown();
     return;
   }
 
   const mode = getSelectedMode();
-  const resultTable = document.getElementById("resultTable");
-  const breakdownDetails = document.getElementById("breakdownDetails");
-  const breakdownContainer = document.getElementById("breakdownContainer");
 
   let html = "";
-  let breakdown = [];
+
+  /* ----------------------------------------------------------
+     アメモード
+  ---------------------------------------------------------- */
 
   if (mode === "candy") {
-    const sleepExp = Number(document.getElementById("sleepExp").value || 0);
-    const sleepBonus = Number(document.getElementById("sleepBonus")?.value || 0);
-    const candyBoost = document.getElementById("candyBoost").value;
+
+    const candyBoost =
+      document.getElementById("candyBoost").value;
 
     let totalExp = remainingExp;
+
     for (let lv = currentLv + 1; lv < targetLv; lv++) {
       totalExp += table[lv] ?? 0;
     }
 
-    const sim = simulateCandyProgress(currentLv, remainingExp, targetLv, natureBonus, candyBoost);
+    const sim = simulateCandyProgress(
+      currentLv,
+      remainingExp,
+      targetLv,
+      natureBonus,
+      candyBoost
+    );
+
     const candyCount = sim.totalCandy;
     const shardTotal = sim.totalShards;
 
-    let sleepExpPerDay = sleepExp * (1 + sleepBonus * 0.14);
-    sleepExpPerDay *= natureBonus;
-    sleepExpPerDay = Math.round(sleepExpPerDay);
+    const ownedCandyRaw =
+      document.getElementById("ownedCandy")?.value;
 
-    let days = "—";
-    if (sleepExpPerDay > 0) {
-      days = Math.ceil(totalExp / sleepExpPerDay) + "日";
-    } else {
-      days = "計算不可（睡眠EXPが0）";
-    }
+    const ownedShardsRaw =
+      document.getElementById("ownedShards")?.value;
 
-    const ownedCandyRaw = document.getElementById("ownedCandy")?.value;
-    const ownedShardsRaw = document.getElementById("ownedShards")?.value;
-    const ownedCandy = ownedCandyRaw === "" || ownedCandyRaw == null ? null : Math.max(0, Math.floor(Number(ownedCandyRaw)));
-    const ownedShards = ownedShardsRaw === "" || ownedShardsRaw == null ? null : Math.max(0, Math.floor(Number(ownedShardsRaw)));
+    const ownedCandy =
+      ownedCandyRaw === "" || ownedCandyRaw == null
+        ? null
+        : Math.max(0, Math.floor(Number(ownedCandyRaw)));
 
-    let candyDiffHtml = "";
+    const ownedShards =
+      ownedShardsRaw === "" || ownedShardsRaw == null
+        ? null
+        : Math.max(0, Math.floor(Number(ownedShardsRaw)));
+
+    const resultItems = [
+      {
+        label: "EXP合計",
+        value: totalExp
+      },
+      {
+        label: "アメ数",
+        value: `${candyCount} 個`
+      }
+    ];
+
     if (ownedCandy !== null) {
+
       const diff = ownedCandy - candyCount;
-      if (diff >= 0) {
-        candyDiffHtml = `<tr><td>アメの残り</td><td class="status-positive">${diff} 個</td></tr>`;
-      } else {
-        candyDiffHtml = `<tr><td>アメの不足</td><td class="status-negative">${Math.abs(diff)} 個</td></tr>`;
-      }
+
+      resultItems.push({
+        label: diff >= 0 ? "アメの残り" : "アメの不足",
+        value: `${Math.abs(diff)} 個`,
+        className:
+          diff >= 0
+            ? "status-positive"
+            : "status-negative"
+      });
     }
 
-    let shardDiffHtml = "";
+    resultItems.push({
+      label: "ゆめのかけら",
+      value: `${shardTotal} 個`
+    });
+
     if (ownedShards !== null) {
+
       const diff = ownedShards - shardTotal;
-      if (diff >= 0) {
-        shardDiffHtml = `<tr><td>ゆめのかけらの残り</td><td class="status-positive">${diff} 個</td></tr>`;
-      } else {
-        shardDiffHtml = `<tr><td>ゆめのかけらの不足</td><td class="status-negative">${Math.abs(diff)} 個</td></tr>`;
-      }
+
+      resultItems.push({
+        label:
+          diff >= 0
+            ? "ゆめのかけらの残り"
+            : "ゆめのかけらの不足",
+
+        value: `${Math.abs(diff)} 個`,
+
+        className:
+          diff >= 0
+            ? "status-positive"
+            : "status-negative"
+      });
     }
 
-    html = `
-      <tr><th>項目</th><th>値</th></tr>
-      <tr><td>EXP合計</td><td>${totalExp}</td></tr>
-      <tr><td>アメ数</td><td>${candyCount} 個</td></tr>
-      ${candyDiffHtml}
-      <tr><td>ゆめのかけら</td><td>${shardTotal} 個</td></tr>
-      ${shardDiffHtml}
-    `;
+    html = createResultGrid(resultItems);
 
-    breakdown = sim.breakdown;
-
-    if (breakdown && breakdown.length > 0) {
-      let tableHtml = `
-        <table class="breakdown-table">
-          <tr>
-            <th>到達レベル</th>
-            <th>アメ数</th>
-            <th>ゆめのかけら</th>
-            <th>累計EXP</th>
-          </tr>
-      `;
-
-      breakdown.forEach(row => {
-        tableHtml += `
-          <tr>
-            <td>${row.levelToReach}</td>
-            <td>${row.candySoFar}</td>
-            <td>${row.shardsSoFar}</td>
-            <td>${row.cumulativeExp}</td>
-          </tr>
-        `;
-      });
-
-      tableHtml += `</table>`;
-      breakdownContainer.innerHTML = tableHtml;
-      breakdownDetails.style.display = "block";
-      breakdownDetails.open = false;
+    if (sim.breakdown?.length) {
+      renderCandyBreakdown(sim.breakdown);
     } else {
-      breakdownContainer.innerHTML = "";
-      breakdownDetails.style.display = "none";
-    }
-
-  } else if (mode === "sleep") {
-    const sleepExp = Number(document.getElementById("sleepExp").value || 0);
-    const sleepBonus = Number(document.getElementById("sleepBonus")?.value || 0);
-
-    const res = calculateSleepMode(currentLv, remainingExp, targetLv, natureBonus, sleepExp, sleepBonus);
-
-    html = `
-      <tr><th>項目</th><th>値</th></tr>
-      <tr><td>EXP合計</td><td>${res.totalExp}</td></tr>
-      <tr><td>日数（睡眠）</td><td>${res.days}</td></tr>
-    `;
-
-    breakdown = res.breakdown;
-
-    if (breakdown && breakdown.length > 0) {
-      let tableHtml = `
-        <table class="breakdown-table">
-          <tr>
-            <th>到達レベル</th>
-            <th>累計EXP</th>
-            <th>日数</th>
-          </tr>
-      `;
-
-      breakdown.forEach(row => {
-        tableHtml += `
-          <tr>
-            <td>${row.levelToReach}</td>
-            <td>${row.cumulativeExp}</td>
-            <td>${row.days}</td>
-          </tr>
-        `;
-      });
-
-      tableHtml += `</table>`;
-      breakdownContainer.innerHTML = tableHtml;
-      breakdownDetails.style.display = "block";
-      breakdownDetails.open = false;
-    } else {
-      breakdownContainer.innerHTML = "";
-      breakdownDetails.style.display = "none";
-    }
-
-  } else if (mode === "nap") {
-    const ticketOn = document.getElementById("napRelaxTicket").checked;
-    const res = calculateNapMode(currentLv, remainingExp, targetLv, natureBonus, ticketOn);
-
-    html = `
-      <tr><th>項目</th><th>値</th></tr>
-      <tr><td>EXP合計</td><td>${res.totalExp}</td></tr>
-      <tr><td>日数（おひるね島）</td><td>${res.days}日</td></tr>
-    `;
-
-    breakdown = res.breakdown;
-
-    if (breakdown && breakdown.length > 0) {
-      let tableHtml = `
-        <table class="breakdown-table">
-          <tr>
-            <th>到達レベル</th>
-            <th>累計EXP</th>
-            <th>日数</th>
-          </tr>
-      `;
-
-      breakdown.forEach(row => {
-        tableHtml += `
-          <tr>
-            <td>${row.levelToReach}</td>
-            <td>${row.cumulativeExp}</td>
-            <td>${row.days}</td>
-          </tr>
-        `;
-      });
-
-      tableHtml += `</table>`;
-      breakdownContainer.innerHTML = tableHtml;
-      breakdownDetails.style.display = "block";
-      breakdownDetails.open = false;
-    } else {
-      breakdownContainer.innerHTML = "";
-      breakdownDetails.style.display = "none";
+      hideBreakdown();
     }
   }
 
-  resultTable.innerHTML = html;
-  document.getElementById("resultNote").style.display = "block";
+  /* ----------------------------------------------------------
+     睡眠モード
+  ---------------------------------------------------------- */
+
+  else if (mode === "sleep") {
+
+    const sleepExp =
+      Number(document.getElementById("sleepExp").value || 0);
+
+    const sleepBonus =
+      Number(document.getElementById("sleepBonus")?.value || 0);
+
+    const res = calculateSleepMode(
+      currentLv,
+      remainingExp,
+      targetLv,
+      natureBonus,
+      sleepExp,
+      sleepBonus
+    );
+
+    html = createResultGrid([
+      {
+        label: "EXP合計",
+        value: res.totalExp
+      },
+      {
+        label: "日数（睡眠）",
+        value: res.days
+      }
+    ]);
+
+    if (res.breakdown?.length) {
+      renderSimpleBreakdown(res.breakdown);
+    } else {
+      hideBreakdown();
+    }
+  }
+
+  /* ----------------------------------------------------------
+     おひるね島
+  ---------------------------------------------------------- */
+
+  else if (mode === "nap") {
+
+    const ticketOn =
+      document.getElementById("napRelaxTicket").checked;
+
+    const res = calculateNapMode(
+      currentLv,
+      remainingExp,
+      targetLv,
+      natureBonus,
+      ticketOn
+    );
+
+    html = createResultGrid([
+      {
+        label: "EXP合計",
+        value: res.totalExp
+      },
+      {
+        label: "日数（おひるね島）",
+        value: `${res.days}日`
+      }
+    ]);
+
+    if (res.breakdown?.length) {
+      renderSimpleBreakdown(res.breakdown);
+    } else {
+      hideBreakdown();
+    }
+  }
+
+  showResults(html);
 }
 
-// ▼ 入力クリア
-function clearInputs() {
-  document.getElementById("currentLevel").value = 15;
-  document.getElementById("targetLevel").value = 60;
-  document.getElementById("targetLevelSelect").value = "60";
+/* ==========================================================
+   入力クリア
+========================================================== */
 
-  document.getElementById("currentExp").value = "";
-  document.getElementById("sleepExp").value = 100;
-  document.getElementById("sleepBonus").value = 0;
-  document.getElementById("candyBoost").value = "none";
-  document.getElementById("ownedCandy").value = "";
-  document.getElementById("ownedShards").value = "";
+function clearInputs() {
+
+  const resetValues = {
+    currentLevel: 15,
+    targetLevel: 60,
+    targetLevelSelect: "60",
+    currentExp: "",
+    sleepExp: 100,
+    sleepBonus: 0,
+    candyBoost: "none",
+    ownedCandy: "",
+    ownedShards: ""
+  };
+
+  Object.entries(resetValues).forEach(([id, value]) => {
+    document.getElementById(id).value = value;
+  });
+
   document.getElementById("napRelaxTicket").checked = false;
 
   updateRemainingExp();
 
+  document.getElementById("resultsSection").style.display = "none";
   document.getElementById("resultNote").style.display = "none";
   document.getElementById("resultTable").innerHTML = "";
-  document.getElementById("breakdownContainer").innerHTML = "";
-  document.getElementById("breakdownDetails").style.display = "none";
 
-  const buttons = document.querySelectorAll(".mode-buttons button");
-  const panels = document.querySelectorAll(".mode-panel");
-  buttons.forEach(b => b.classList.remove("active"));
-  const candyBtn = document.querySelector('.mode-buttons button[data-mode="candy"]');
-  if (candyBtn) candyBtn.classList.add("active");
-  panels.forEach(p => {
-    p.style.display = p.id === "mode-candy" ? "block" : "none";
-  });
+  hideBreakdown();
+
+  switchMode("candy");
 }
 
-// ▼ メニュー開閉
+/* ==========================================================
+   メニュー制御
+========================================================== */
+
 function setupMenuToggle() {
-  const menuBtn = document.getElementById("menuBtn");
-  const sideMenu = document.getElementById("sideMenu");
+
+  const menuBtn = document.getElementById("menu-button");
+  const sideMenu = document.getElementById("side-menu");
   const overlay = document.getElementById("overlay");
 
   menuBtn.addEventListener("click", () => {
@@ -566,19 +836,34 @@ function setupMenuToggle() {
   });
 }
 
-// ▼ 初期化
+/* ==========================================================
+   初期化
+========================================================== */
+
 document.addEventListener("DOMContentLoaded", () => {
+
   populatePokemonSelect();
   populateNatureSelect();
-  updateRemainingExp();
 
   setupTargetLevelControl();
   setupModeButtons();
   setupMenuToggle();
 
-  document.getElementById("currentLevel").addEventListener("input", updateRemainingExp);
-  document.getElementById("pokemonSelect").addEventListener("change", updateRemainingExp);
+  updateRemainingExp();
 
-  document.getElementById("calcButton").addEventListener("click", calculateExp);
-  document.getElementById("clearButton").addEventListener("click", clearInputs);
+  document
+    .getElementById("currentLevel")
+    .addEventListener("input", updateRemainingExp);
+
+  document
+    .getElementById("pokemonSelect")
+    .addEventListener("change", updateRemainingExp);
+
+  document
+    .getElementById("calcButton")
+    .addEventListener("click", calculateExp);
+
+  document
+    .getElementById("clearButton")
+    .addEventListener("click", clearInputs);
 });
