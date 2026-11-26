@@ -69,24 +69,25 @@ const shardTable = {
 
 const pokemonGroups = {
   single: [
-    { value: "other",    label: "その他",           multiplier: 1.0 }
+    { value: "other", label: "その他", multiplier: 1.0 }
   ],
   "1.5倍": [
-    { value: "dratini",  label: "ミニリュウ系統",   multiplier: 1.5 },
-    { value: "larvitar", label: "ヨーギラス系統",   multiplier: 1.5 },
-    { value: "bagon",    label: "タツベイ系統",     multiplier: 1.5 }
+    { value: "dratini", label: "ミニリュウ系統", multiplier: 1.5 },
+    { value: "larvitar", label: "ヨーギラス系統", multiplier: 1.5 },
+    { value: "bagon", label: "タツベイ系統", multiplier: 1.5 }
   ],
   "1.8倍": [
-    { value: "raikou",    label: "ライコウ",       multiplier: 1.8 },
-    { value: "entei",     label: "エンテイ",       multiplier: 1.8 },
-    { value: "suicune",   label: "スイクン",       multiplier: 1.8 },
-    { value: "latias", label: "ラティアス",     multiplier: 1.8 },
-    { value: "latios", label: "ラティオス",     multiplier: 1.8 },
-    { value: "cresselia", label: "クレセリア",     multiplier: 1.8 }
+    { value: "mewtwo", label: "ミュウツー", multiplier: 1.8 },
+    { value: "raikou", label: "ライコウ", multiplier: 1.8 },
+    { value: "entei", label: "エンテイ", multiplier: 1.8 },
+    { value: "suicune", label: "スイクン", multiplier: 1.8 },
+    { value: "latias", label: "ラティアス", multiplier: 1.8 },
+    { value: "latios", label: "ラティオス", multiplier: 1.8 },
+    { value: "cresselia", label: "クレセリア", multiplier: 1.8 }
   ],
   "2.2倍": [
-    { value: "mew",   label: "ミュウ",     multiplier: 2.2 },
-    { value: "darkrai",   label: "ダークライ",     multiplier: 2.2 }
+    { value: "mew", label: "ミュウ", multiplier: 2.2 },
+    { value: "darkrai", label: "ダークライ", multiplier: 2.2 }
   ]
 };
 
