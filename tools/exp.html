@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Expシミュレーター ver3.0.0</title>
+  <title>Expシミュレーター ver3.1.0</title>
 
   <!-- CSS -->
+  <link rel="stylesheet" href="src_common/basic.css">
   <link rel="stylesheet" href="src_exp/exp.css">
 </head>
 
@@ -14,18 +15,25 @@
 <!-- ▼ 固定ヘッダー -->
 <header class="header">
   <div class="header-title">Pokémon Sleep Tools</div>
-  <div class="menu-icon" id="menuBtn">☰</div>
+  <button id="menu-button" class="menu-button" type="button" aria-label="メニューを開く" aria-controls="side-Menu" aria-expanded="false">
+    <span class="menu-line"></span>
+    <span class="menu-line"></span>
+    <span class="menu-line"></span>
+  </button>
 </header>
 
 <!-- ▼ スライドメニュー -->
-<nav class="side-menu" id="sideMenu">
+<nav class="side-menu" id="side-menu">
   <div class="menu-header">メニュー</div>
-  <a href="detail.html">詳細評価</a>
-  <a href="compare.html">比較評価</a>
-  <a href="party.html">パーティ評価</a>
-  <a href="exp.html">Exp計算</a>
-  <a href="sleepPower.html">ねむけパワー算出</a>
-  <a href="database.html">データベース</a>
+
+  <div class="menu-body">
+    <a href="detail.html">詳細評価</a>
+    <a href="compare.html">比較評価</a>
+    <a href="party.html">パーティ評価</a>
+    <a href="exp.html">Exp計算</a>
+    <a href="sleepPower.html">ねむけパワー算出</a>
+    <a href="database.html">データベース</a>
+  </div>
 
   <div class="menu-bottom">
     <a href="../index.html">トップページ</a>
@@ -34,7 +42,7 @@
 
 <div class="overlay" id="overlay"></div>
 
-<h1>Expシミュレーター ver3.0.0</h1>
+<h1>Expシミュレーター ver3.1.0</h1>
 
 <!-- ▼ 入力エリア -->
 <section class="section-block">
@@ -155,10 +163,10 @@
 </section>
 
 <!-- ▼ 結果表示 -->
-<section class="section-block results">
+<section id="resultsSection" class="section-block results" style="display:none;">
   <h2>結果</h2>
 
-  <table id="resultTable"></table>
+  <div id="resultTable"></div>
 
   <details id="breakdownDetails" style="margin-top:12px; display:none;">
     <summary>途中レベル別の必要数を見る</summary>
