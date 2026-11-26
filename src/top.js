@@ -98,11 +98,11 @@ const categoryColors = {
 };
 
 const updateHistory = [
+  { date: "2026/11/27", category: "TOOL" ,content: "Expシミュレーター更新(ver 3.1.0)" },
   { date: "2026/11/16", category: "GAME" ,content: "「モンメン」「エルフーン」「イーブイ(ハロウィン(パープル))」追加" },
   { date: "2026/11/16", category: "UI" ,content: "トップページ改修" },
   { date: "2026/10/26", category: "GAME" ,content: "「ムウマ」「ムウマージ」追加" },
   { date: "2026/10/01", category: "TOOL" ,content: "詳細評価ツール更新(ver 2.0.0)" },
-  { date: "2026/09/01", category: "TOOL" ,content: "EXP算出ツール更新(ver 3.0.0)" }
 ];
 
 /* ===============================
