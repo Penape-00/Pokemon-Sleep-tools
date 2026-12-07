@@ -7,7 +7,7 @@ const TYPE_LIST = ["ノーマル","ほのお","みず","でんき","くさ","こ
 const TOKUI_LIST = ["きのみ","食材","スキル","オール"];
 const SLEEP_LIST = ["うとうと","すやすや","ぐっすり"];
 const FIELD_LIST = ["ワカクサ本島","シアンの砂浜","トープ洞窟","ウノハナ雪原","ラピスラズリ湖畔","ゴールド旧発電所","アンバー渓谷","ワカクサ本島EX","シアンの砂浜EX"];
-const REGION_LIST = ["カントー","ジョウト","ホウエン","シンオウ","イッシュ","カロス","アローラ","ガラル","パルデア"];
+const REGION_LIST = ["カントー","ジョウト","ホウエン","シンオウ","イッシュ","カロス","アローラ","ガラル","ヒスイ","パルデア"];
 
 let filteredList = [...pokedexData_All];
 const selectedFilters = { type:[], tokui:[], skill:[], ingredient:[], sleep:[], field:[], region:[] };
