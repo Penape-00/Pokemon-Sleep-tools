@@ -4058,6 +4058,118 @@ fields: [
   },
 
   {
+    dexNo: 58,
+    formId: "hisui",
+    name: "ガーディ(ヒスイのすがた)",
+
+    imageCard: getImagePath("card", 58, "hisui"),
+    imageDetail: getImagePath("panel", 58, "hisui"),
+
+    type: ["いわ"],
+    tokui: "スキル",
+
+    sleepType: "ぐっすり",
+    region: "ヒスイ",
+    evolutionStage: 1,
+
+    mainSkill: "おてつだいカバーS",
+
+    ingredients: [
+      {
+        name: "げきからハーブ",
+        countsByLevel: { 1: 1, 30: 2, 60: 4 }
+      },
+      {
+        name: "あじわいキノコ",
+        countsByLevel: { 30: 2, 60: 3 }
+      },
+      {
+        name: "あったかジンジャー",
+        countsByLevel: { 60: 4 }
+      }
+    ],
+
+    baseHelpTime: 4400,
+    ingRate: 0.141,
+    skillRate: 0.049,
+    maxHold: 9,
+
+    berryIndex: 1.17,
+    ingIndex: 0.65,
+    skillIndicator: 1.94,
+
+    evolutionChain: [
+      {
+        dexNo: 58,
+        formId: "hisui",
+        evolveTo: [
+          {
+            targetDexNo: 59,
+            targetFormId: "hisui",
+            conditions: [
+              { type: "item", value: "ほのおのいし" },
+              { type: "candy", value: 80 }
+            ]
+          }
+        ]
+      },
+      {
+        dexNo: 59,
+        formId: "normal",
+        evolveTo: null
+      }
+    ],
+
+    fields: [
+      {
+        name: "ワカクサ本島",
+        stars: {
+          1: [{ type: "スーパー", rank: 2 }],
+          2: [{ type: "ハイパー", rank: 1 }],
+          3: null,
+          4: [{ type: "ハイパー", rank: 2 }]
+        }
+      },
+      {
+        name: "トープ洞窟",
+        stars: {
+          1: [{ type: "ノーマル", rank: 3 }],
+          2: [{ type: "スーパー", rank: 2 }],
+          3: [{ type: "ハイパー", rank: 3 }],
+          4: [{ type: "ハイパー", rank: 1 }]
+        }
+      },
+      {
+        name: "ウノハナ雪原",
+        stars: {
+          1: [{ type: "ノーマル", rank: 2 }],
+          2: [{ type: "スーパー", rank: 1 }],
+          3: [{ type: "ハイパー", rank: 2 }],
+          4: [{ type: "ハイパー", rank: 1 }]
+        }
+      },
+      {
+        name: "ワカクサ本島EX",
+        stars: {
+          1: [{ type: "ノーマル", rank: 1 }],
+          2: [{ type: "スーパー", rank: 3 }],
+          3: [{ type: "ハイパー", rank: 4 }],
+          4: [{ type: "マスター", rank: 1 }]
+        }
+      },
+      {
+        name: "シアンの砂浜EX",
+        stars: {
+          1: [{ type: "ノーマル", rank: 1 }],
+          2: [{ type: "スーパー", rank: 3 }],
+          3: [{ type: "ハイパー", rank: 4 }],
+          4: [{ type: "ハイパー", rank: 5 }]
+        }
+      }
+    ]
+  },
+
+  {
     dexNo: 59,
     formId: "normal",
     name: "ウインディ",
@@ -4137,6 +4249,118 @@ fields: [
           2: [{ type: "ハイパー", rank: 2 }],
           3: [{ type: "マスター", rank: 1 }],
           4: [{ type: "マスター", rank: 3 }]
+        }
+      }
+    ]
+  },
+
+  {
+    dexNo: 59,
+    formId: "hisui",
+    name: "ウインディ(ヒスイのすがた)",
+
+    imageCard: getImagePath("card", 59, "hisui"),
+    imageDetail: getImagePath("panel", 59, "hisui"),
+
+    type: ["いわ"],
+    tokui: "スキル",
+
+    sleepType: "ぐっすり",
+    region: "ヒスイ",
+    evolutionStage: 0,
+
+    mainSkill: "おてつだいカバーS",
+
+    ingredients: [
+      {
+        name: "げきからハーブ",
+        countsByLevel: { 1: 1, 30: 2, 60: 4 }
+      },
+      {
+        name: "あじわいキノコ",
+        countsByLevel: { 30: 2, 60: 3 }
+      },
+      {
+        name: "あったかジンジャー",
+        countsByLevel: { 60: 4 }
+      }
+    ],
+
+    baseHelpTime: 2600,
+    ingRate: 0.139,
+    skillRate: 0.051,
+    maxHold: 22,
+
+    berryIndex: 1.99,
+    ingIndex: 1.16,
+    skillIndicator: 3.72,
+
+    evolutionChain: [
+      {
+        dexNo: 58,
+        formId: "hisui",
+        evolveTo: [
+          {
+            targetDexNo: 59,
+            targetFormId: "hisui",
+            conditions: [
+              { type: "item", value: "ほのおのいし" },
+              { type: "candy", value: 80 }
+            ]
+          }
+        ]
+      },
+      {
+        dexNo: 59,
+        formId: "normal",
+        evolveTo: null
+      }
+    ],
+
+    fields: [
+      {
+        name: "ワカクサ本島",
+        stars: {
+          1: [{ type: "マスター", rank: 8 }],
+          2: [{ type: "マスター", rank: 12 }],
+          3: null,
+          4: [{ type: "マスター", rank: 13 }]
+        }
+      },
+      {
+        name: "トープ洞窟",
+        stars: {
+          1: [{ type: "マスター", rank: 4 }],
+          2: [{ type: "マスター", rank: 8 }],
+          3: [{ type: "マスター", rank: 14 }],
+          4: [{ type: "マスター", rank: 9 }]
+        }
+      },
+      {
+        name: "ウノハナ雪原",
+        stars: {
+          1: [{ type: "マスター", rank: 3 }],
+          2: [{ type: "マスター", rank: 7 }],
+          3: [{ type: "マスター", rank: 13 }],
+          4: [{ type: "マスター", rank: 8 }]
+        }
+      },
+      {
+        name: "ワカクサ本島EX",
+        stars: {
+          1: [{ type: "ハイパー", rank: 1 }],
+          2: [{ type: "マスター", rank: 3 }],
+          3: [{ type: "マスター", rank: 11 }],
+          4: [{ type: "マスター", rank: 12 }]
+        }
+      },
+      {
+        name: "シアンの砂浜EX",
+        stars: {
+          1: [{ type: "ハイパー", rank: 1 }],
+          2: [{ type: "マスター", rank: 2 }],
+          3: [{ type: "マスター", rank: 9 }],
+          4: [{ type: "マスター", rank: 10 }]
         }
       }
     ]
