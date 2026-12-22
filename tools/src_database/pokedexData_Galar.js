@@ -390,6 +390,196 @@ const pokedexData_Galar = [
         }
       }
     ]
+  },
+
+  {
+    dexNo: 872,
+    formId: "normal",
+    name: "ユキハミ",
+
+    imageCard: getImagePath("card", 872, "normal"),
+    imageDetail: getImagePath("panel", 872, "normal"),
+
+    type: ["こおり"],
+    tokui: "スキル",
+
+    sleepType: "うとうと",
+    region: "ガラル",
+    evolutionStage: 1,
+
+    mainSkill: "げんきオールS",
+
+    ingredients: [
+      {
+        name: "めざましコーヒー",
+        countsByLevel: { 1: 1, 30: 2, 60: 4 }
+      },
+      {
+        name: "ひとくちナッツ",
+        countsByLevel: { 30: 3, 60: 5 }
+      },
+      {
+        name: "あまいミツ",
+        countsByLevel: { 60: 5 }
+      }
+    ],
+
+    baseHelpTime: 5800,
+    ingRate: 0.154,
+    skillRate: 0.046,
+    maxHold: 8,
+
+    berryIndex: 0.93,
+    ingIndex: 0.64,
+    skillIndicator: 1.40,
+
+    evolutionChain: [
+      {
+        dexNo: 872,
+        formId: "normal",
+        evolveTo: [
+          {
+            targetDexNo: 873,
+            targetFormId: "normal",
+            conditions: [
+              { type: "time", value: "night" },
+              { type: "sleep", value: 150 },
+              { type: "candy", value: 40 }
+            ]
+          }
+        ]
+      },
+      {
+        dexNo: 873,
+        formId: "normal",
+        evolveTo: null
+      }
+    ],
+
+    fields: [
+      {
+        name: "ワカクサ本島",
+        stars: {
+          1: [{ type: "スーパー", rank: 2 }],
+          2: [{ type: "ハイパー", rank: 1 }],
+          3: null,
+          4: [{ type: "ハイパー", rank: 2 }]
+        }
+      },
+      {
+        name: "ウノハナ雪原",
+        stars: {
+          1: [{ type: "ノーマル", rank: 2 }],
+          2: [{ type: "スーパー", rank: 1 }],
+          3: [{ type: "ハイパー", rank: 2 }],
+          4: [{ type: "スーパー", rank: 2 }]
+        }
+      },
+      {
+        name: "ワカクサ本島EX",
+        stars: {
+          1: [{ type: "ノーマル", rank: 1 }],
+          2: [{ type: "スーパー", rank: 3 }],
+          3: [{ type: "ハイパー", rank: 4 }],
+          4: [{ type: "マスター", rank: 1 }]
+        }
+      },
+    ]
+  },
+
+  {
+    dexNo: 873,
+    formId: "normal",
+    name: "モスノウ",
+
+    imageCard: getImagePath("card", 873, "normal"),
+    imageDetail: getImagePath("panel", 873, "normal"),
+
+    type: ["こおり"],
+    tokui: "スキル",
+
+    sleepType: "うとうと",
+    region: "ガラル",
+    evolutionStage: 0,
+
+    mainSkill: "げんきオールS",
+
+    ingredients: [
+      {
+        name: "めざましコーヒー",
+        countsByLevel: { 1: 1, 30: 2, 60: 4 }
+      },
+      {
+        name: "ひとくちナッツ",
+        countsByLevel: { 30: 3, 60: 5 }
+      },
+      {
+        name: "あまいミツ",
+        countsByLevel: { 60: 5 }
+      }
+    ],
+
+    baseHelpTime: 3100,
+    ingRate: 0.176,
+    skillRate: 0.051,
+    maxHold: 21,
+
+    berryIndex: 1.70,
+    ingIndex: 1.57,
+    skillIndicator: 3.13,
+
+    evolutionChain: [
+      {
+        dexNo: 872,
+        formId: "normal",
+        evolveTo: [
+          {
+            targetDexNo: 873,
+            targetFormId: "normal",
+            conditions: [
+              { type: "time", value: "night" },
+              { type: "sleep", value: 150 },
+              { type: "candy", value: 40 }
+            ]
+          }
+        ]
+      },
+      {
+        dexNo: 873,
+        formId: "normal",
+        evolveTo: null
+      }
+    ],
+
+    fields: [
+      {
+        name: "ワカクサ本島",
+        stars: {
+          1: [{ type: "マスター", rank: 8 }],
+          2: [{ type: "マスター", rank: 12 }],
+          3: null,
+          4: [{ type: "マスター", rank: 13 }]
+        }
+      },
+      {
+        name: "ウノハナ雪原",
+        stars: {
+          1: [{ type: "マスター", rank: 3 }],
+          2: [{ type: "マスター", rank: 7 }],
+          3: [{ type: "マスター", rank: 13 }],
+          4: [{ type: "マスター", rank: 8 }]
+        }
+      },
+      {
+        name: "ワカクサ本島EX",
+        stars: {
+          1: [{ type: "ハイパー", rank: 1 }],
+          2: [{ type: "マスター", rank: 3 }],
+          3: [{ type: "マスター", rank: 11 }],
+          4: [{ type: "マスター", rank: 12 }]
+        }
+      },
+    ]
   }
 
 ];
