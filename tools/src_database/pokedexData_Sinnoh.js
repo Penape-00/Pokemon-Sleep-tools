@@ -2204,6 +2204,66 @@ const pokedexData_Sinnoh = [
   },
 
   {
+    dexNo: 447,
+    formId: "holiday",
+    name: "リオル(ホリデー)",
+
+    imageCard: getImagePath("card", 447, "holiday"),
+    imageDetail: getImagePath("panel", 447, "holiday"),
+
+    type: ["かくとう"],
+    tokui: "スキル",
+
+    sleepType: "ぐっすり",
+    region: "シンオウ",
+    evolutionStage: 0,
+
+    mainSkill: "おてつだいカバーS",
+
+    ingredients: [
+      {
+        name: "ひとくちナッツ",
+        countsByLevel: { 1: 1, 30: 2, 60: 4 }
+      },
+      {
+        name: "ほっこりポテト",
+        countsByLevel: { 30: 2, 60: 3 }
+      },
+      {
+        name: "とくせんエッグ",
+        countsByLevel: { 60: 4 }
+      }
+    ],
+
+    baseHelpTime: 2900,
+    ingRate: 0.258,
+    skillRate: 0.045,
+    maxHold: 18,
+
+    berryIndex: 1.38,
+    ingIndex: 2.11,
+    skillIndicator: 2.80,
+
+    evolutionChain: [
+      {
+        dexNo: 447,
+        formId: "holiday",
+        evolveTo: null
+      }
+    ],
+
+fields: [
+      {
+        name: "ワカクサ本島",
+        stars: {
+          1: [{ type: null, rank: null }],
+          2: [{ type: null, rank: null }]
+        }
+      }
+    ]
+  },
+
+  {
     dexNo: 448,
     formId: "normal",
     name: "ルカリオ",
