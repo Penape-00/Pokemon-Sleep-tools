@@ -35,7 +35,7 @@ const tools = [
     id: "detail",
     title: "詳細評価",
     href: "tools/detail.html",
-    icon: "src/Clodsire Eclair.png",
+    icon: "tools/src_common/img/recipe/Clodsire Éclair.png",
     desc: "個別ポケモンの詳細評価",
     color: "#ef5350",
     hoverColor: "#d52925"
@@ -44,7 +44,7 @@ const tools = [
     id: "compare",
     title: "比較評価",
     href: "tools/compare.html",
-    icon: "src/Flower Gift Macarons.png",
+    icon: "tools/src_common/img/recipe/Flower Gift Macarons.png",
     desc: "2体の性能を比較",
     color: "#64b5f6",
     hoverColor: "#1e88e5"
@@ -53,7 +53,7 @@ const tools = [
     id: "party",
     title: "パーティ評価",
     href: "tools/party.html",
-    icon: "src/Scary Face Pancakes.png",
+    icon: "tools/src_common/img/recipe/Scary Face Pancakes.png",
     desc: "パーティを総合的に評価",
     color: "#ffb74d",
     hoverColor: "#fb8c00"
@@ -62,17 +62,26 @@ const tools = [
     id: "exp",
     title: "Exp算出",
     href: "tools/exp.html",
-    icon: "src/Jigglypuff's Fruity Flan.png",
-    desc: "経験値計算ツール",
+    icon: "tools/src_common/img/recipe/Jigglypuff's Fruity Flan.png",
+    desc: "経験値計算",
     color: "#81c784",
     hoverColor: "#43a047"
+  },
+  {
+    id: "ranking",
+    title: "総合ランキング",
+    href: "tools/ranking.html",
+    icon: "tools/src_common/img/recipe/Slowpoke Tail Roll Cake.png",
+    desc: "きのみ・食材・スキルを数値で比較",
+    color: "#A8754F",
+    hoverColor: "#875638"
   },
   {
     id: "sleepPower",
     title: "ねむけパワー算出",
     href: "tools/sleepPower.html",
-    icon: "src/Petal Dance Chocolate Tart.png",
-    desc: "ねむけパワー計算ツール",
+    icon: "tools/src_common/img/recipe/Petal Dance Chocolate Tart.png",
+    desc: "ねむけパワー計算",
     color: "#ba68c8",
     hoverColor: "#ab47bc"
   },
@@ -80,7 +89,7 @@ const tools = [
     id: "database",
     title: "データベース",
     href: "tools/database.html",
-    icon: "src/Role Play Pumpkaboo Stew.png",
+    icon: "tools/src_common/img/recipe/Role Play Pumpkaboo Stew.png",
     desc: "ポケモンデータベース",
     color: "#78909c",
     hoverColor: "#546e7a"
@@ -98,9 +107,10 @@ const categoryColors = {
 };
 
 const updateHistory = [
+  { date: "2026/12/31", category: "TOOL" ,content: "総合ランキング（ver 1.0.0）公開" },
   { date: "2026/12/22", category: "GAME" ,content: "「リオル（ホリデー）」「ユキハミ」「モスノウ」追加" },
   { date: "2026/12/07", category: "GAME" ,content: "「ガーディ（ヒスイのすがた）」「ウインディ（ヒスイのすがた）」追加" },
-  { date: "2026/11/27", category: "TOOL" ,content: "Expシミュレーター更新(ver 3.1.0)" },
+  { date: "2026/11/27", category: "TOOL" ,content: "Expシミュレーター更新（ver 3.1.0）" },
   { date: "2026/11/16", category: "GAME" ,content: "「モンメン」「エルフーン」「イーブイ(ハロウィン(パープル))」追加" },
   { date: "2026/11/16", category: "UI" ,content: "トップページ改修" },
 ];
