@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>総合ランキング</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="src_common/basic.css">
+  <link rel="stylesheet" href="src_ranking/ranking.css">
+  <link rel="stylesheet" href="src_ranking/rankingChart.css">
+</head>
+
+<body>
+
+<!-- ▼ 固定ヘッダー -->
+<header class="header">
+  <div class="header-title">Pokémon Sleep Tools</div>
+  <button id="menu-button" class="menu-button" type="button" aria-label="メニューを開く" aria-controls="side-Menu" aria-expanded="false">
+    <span class="menu-line"></span>
+    <span class="menu-line"></span>
+    <span class="menu-line"></span>
+  </button>
+</header>
+
+<!-- ▼ スライドメニュー -->
+<nav class="side-menu" id="side-menu">
+  <div class="menu-header">メニュー</div>
+
+  <div class="menu-body">
+    <a href="detail.html">詳細評価</a>
+    <a href="compare.html">比較評価</a>
+    <a href="party.html">パーティ評価</a>
+    <a href="exp.html">Exp計算</a>
+    <a href="ranking.html">総合ランキング</a>
+    <a href="sleepPower.html">ねむけパワー算出</a>
+    <a href="database.html">データベース</a>
+  </div>
+
+  <div class="menu-bottom">
+    <a href="../index.html">トップページ</a>
+  </div>
+</nav>
+
+<div class="overlay" id="overlay"></div>
+
+<h1>総合ランキング ver1.0.0</h1>
+
+<!-- ==================================================
+     ▼ 基本情報
+================================================== -->
+<section class="section-block">
+
+  <h2>ランキング対象</h2>
+
+  <div class="input-group">
+    <label for="ingredient-select">食材</label>
+
+    <div class="custom-dropdown" id="ingredient-dropdown">
+
+      <!-- 選択中の項目 -->
+      <button type="button" class="custom-dropdown-toggle" id="ingredient-select" aria-haspopup="listbox" aria-expanded="false">
+        <span class="custom-dropdown-selected">
+          食材を選択してください
+        </span>
+        <span class="custom-dropdown-arrow">▼</span>
+      </button>
+
+      <!-- 選択肢一覧 -->
+      <div class="custom-dropdown-list" id="ingredient-dropdown-list" role="listbox" hidden>
+      </div>
+    </div>
+  </div>
+
+<!-- ==================================================
+     ▼ ランキング条件
+================================================== -->
+
+  <section class="section-setting">
+    <h2 class="section-title" data-target="#rankingConditionArea">条件設定<span class="toggle-icon">+</span></h2>
+
+    <div id="rankingConditionArea" class="section-body">
+      <div class="condition-layout">
+
+        <!-- 性格 -->
+        <div class="condition-group nature-group">
+          <h3 class="condition-title">性格</h3>
+
+          <div class="nature-settings">
+
+            <!-- アップ -->
+            <div class="nature-row">
+              <span class="nature-label nature-up">アップ</span>
+              <div class="nature-options">
+                <label><input type="radio" name="natureUp" value="speed">おてスピ</label>
+                <label><input type="radio" name="natureUp" value="ingredient">食材確率</label>
+                <label><input type="radio" name="natureUp" value="none" checked>その他</label>
+              </div>
+            </div>
+
+            <!-- ダウン -->
+            <div class="nature-row">
+              <span class="nature-label nature-down">ダウン</span>
+              <div class="nature-options">
+                <label><input type="radio" name="natureDown" value="speed">おてスピ</label>
+                <label><input type="radio" name="natureDown" value="ingredient">食材確率</label>
+                <label><input type="radio" name="natureDown" value="none" checked>その他</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- サブスキル -->
+        <div class="condition-group subskill-group">
+          <h3 class="condition-title">サブスキル</h3>
+
+          <div class="subskill-table-wrapper">
+            <table class="subskill-table">
+              <thead>
+                <tr>
+                  <th>項目</th>
+                  <th>S</th>
+                  <th>M</th>
+                  <th>L</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>おてスピ</th>
+                  <td><input type="checkbox" id="speedS" name="subskill" value="speedS"></td>
+                  <td><input type="checkbox" id="speedM" name="subskill" value="speedM"></td>
+                  <td class="not-implemented">－</td>
+                </tr>
+
+                <tr>
+                  <th>食材確率</th>
+                  <td><input type="checkbox" id="ingredientS" name="subskill" value="ingredientS"></td>
+                  <td><input type="checkbox" id="ingredientM" name="subskill" value="ingredientM"></td>
+                  <td class="not-implemented">－</td>
+                </tr>
+
+                <tr>
+                  <th>最大所持数</th>
+                  <td><input type="checkbox" id="capacityS" name="subskill" value="capacityS"></td>
+                  <td><input type="checkbox" id="capacityM" name="subskill" value="capacityM"></td>
+                  <td><input type="checkbox" id="capacityL" name="subskill" value="capacityL"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="subskill-note">※複数選択可能（最大3つ）</p>
+        </div>
+
+        <!-- キャンプチケット -->
+        <div class="condition-group camp-group">
+          <h3 class="condition-title">キャンプチケット</h3>
+
+          <label class="toggle-control">
+            <span class="toggle-switch">
+              <input type="checkbox" id="campTicket">
+              <span class="toggle-slider"></span>
+            </span>
+          </label>
+        </div>
+      </div>
+
+<!-- ==========================================
+     設定ボタン
+=========================================== -->
+
+      <div class="condition-buttons">
+        <button type="button" id="applyConditionBtn">適用</button>
+        <button type="button" id="clearConditionBtn">クリア</button>
+      </div>
+    </div>
+  </section>
+
+
+<!-- ==================================================
+     ▼ ランキングエリア
+================================================== -->
+
+  <div id="ranking-summary"></div>
+
+  <div class="ranking-result-layout">
+
+    <div id="ranking-chart-area"></div>
+
+  </div>
+
+</section>
+
+<!-- ▼ 参照 -->
+<footer style="margin-top:8px; font-size:13px; color:#81776c;">
+  <p>
+    参照元：
+    <a href="https://pks.raenonx.cc/ja" target="_blank">RaenonX ポケモンスリープ攻略ツール</a>, 
+    <a href="https://www.serebii.net/" target="_blank">Serebii.net</a>
+  </p>
+</footer>
+
+<!-- ▼ データファイル -->
+<script src="src_database/ingredientData.js"></script>
+<script src="src_common/recipeData.js"></script>
+<script src="src_database/pokedexData_Kanto.js"></script>
+<script src="src_database/pokedexData_Johto.js"></script>
+<script src="src_database/pokedexData_Hoenn.js"></script>
+<script src="src_database/pokedexData_Sinnoh.js"></script>
+<script src="src_database/pokedexData_Unova.js"></script>
+<script src="src_database/pokedexData_Kalos.js"></script>
+<script src="src_database/pokedexData_Alola.js"></script>
+<script src="src_database/pokedexData_Galar.js"></script>
+<script src="src_database/pokedexData_Paldea.js"></script>
+<script src="src_database/pokedexData_All.js"></script>
+<script src="src_ranking/rankingCalc.js"></script>
+<script src="src_ranking/rankingCondition.js"></script>
+<script src="src_ranking/rankingIngredient.js"></script>
+<script src="src_ranking/rankingDisplay.js"></script>
+<script src="src_ranking/rankingChart.js"></script>
+<script src="src_ranking/ranking.js"></script>
+
+</body>
+</html>
