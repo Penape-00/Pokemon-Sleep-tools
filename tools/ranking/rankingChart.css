@@ -1,0 +1,503 @@
+
+/* ==================================================
+   ▼ ランキンググラフ
+================================================== */
+
+.ranking-chart {
+  position: relative;
+  margin-top: 20px;
+  padding: 20px;
+  background: #fcfaf6;
+  border: 1px solid #b3a291;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* ----------------------------------------
+   食材情報
+---------------------------------------- */
+
+.ranking-ingredient-info {
+  position: absolute;
+  top: 12px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  width: fit-content;
+  padding: 6px 10px 6px 2px;
+  background: #fcfaf6;
+  border: 2px solid #8b715a;
+  border-radius: 12px;
+  box-shadow:
+    3px 3px 6px rgba(89, 64, 46, 0.18);
+  z-index: 2;
+}
+
+.ranking-ingredient-info img {
+  height: 55px;
+  object-fit: contain;
+}
+
+.ranking-ingredient-text {
+  line-height: 1.8;
+}
+
+/* ----------------------------------------
+   グラフ本体
+---------------------------------------- */
+
+.ranking-chart-body {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  padding-top: 35px;
+}
+
+/* ----------------------------------------
+   縦軸
+---------------------------------------- */
+
+.ranking-y-axis {
+  position: relative;
+  flex: 0 0 35px;
+  height: 300px;
+}
+
+.ranking-y-label {
+  position: absolute;
+  right: 5px;
+  transform: translateY(50%);
+  font-size: 12px;
+  color: #666;
+}
+
+/* ----------------------------------------
+   横スクロール
+---------------------------------------- */
+
+.ranking-chart-scroll {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: auto;
+}
+
+.ranking-chart-content {
+  position: relative;
+  width: max-content;
+  min-width: 100%;
+}
+
+/* ==================================================
+   ▼ ① グラフエリア
+================================================== */
+
+.ranking-plot-area {
+  position: relative;
+  width: max-content;
+  min-width: 100%;
+  height: 300px;
+}
+
+.ranking-grid-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px solid #d5d5d5;
+  z-index: 0;
+}
+
+.ranking-bar-area,
+.ranking-label-area {
+  padding-left: 30px;
+  box-sizing: border-box;
+  gap: 16px;
+}
+
+.ranking-bar-area {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: max-content;
+  height: 300px;
+}
+
+.ranking-bar-column {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  flex: 0 0 100px;
+  width: 100px;
+  height: 300px;
+}
+
+/* ランキング棒グラフ */
+.ranking-bar {
+  width: 52px;
+  background:
+    linear-gradient(
+      to right,
+      rgba(255, 235, 210, 0.28) 0%,
+      rgba(220, 185, 145, 0.12) 45%,
+      rgba(89, 64, 46, 0.08) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      #C5AD93 0%,
+      #B49A7E 45%,
+      #92775D 100%
+    );
+  border: 2px solid #59402E;
+  border-bottom: none;
+  border-radius: 5px 5px 0 0;
+  box-shadow:
+    4px 0 4px rgba(89, 64, 46, 0.5),
+    inset 2px 0 3px rgba(89, 64, 46, 0.25);
+  box-sizing: border-box;
+  transition: background-color 0.2s;
+}
+
+.ranking-data-label {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 12px;
+  color: #403a34;
+}
+
+/* ----------------------------------------
+   順位ラベル
+---------------------------------------- */
+
+.ranking-rank-label {
+  position: absolute;
+  left: calc(50% - 48px);
+  width: 44px;
+  text-align: right;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+/* 1位：金 */
+.ranking-rank-1 {
+  color: #c99a26;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+/* 2位：銀 */
+.ranking-rank-2 {
+  color: #929292;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* 3位：銅 */
+.ranking-rank-3 {
+  color: #a66d45;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* 4位以下 */
+.ranking-rank-normal {
+  color: #777;
+}
+
+/* ==================================================
+   ▼ ② 横軸ラベルエリア
+================================================== */
+
+.ranking-label-area {
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+  padding-top: 8px;
+}
+
+.ranking-pokemon-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  flex: 0 0 100px;
+  width: 100px;
+}
+
+.ranking-pokemon-image {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+}
+
+.ranking-pokemon-name {
+  width: 100%;
+
+  overflow: hidden;
+  text-align: center;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+  font-size: 12px;
+}
+
+/* ==================================================
+   ▼ ランキング説明
+================================================== */
+
+.ranking-explanation {
+  width: calc(100% - 260px);
+  margin-bottom: 0px;
+  color: #888;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.ranking-explanation summary {
+  width: fit-content;
+  color: #888;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+
+.ranking-explanation ul {
+  margin: 6px 0 0;
+  padding-left: 20px;
+}
+
+.ranking-explanation li {
+  margin: 2px 0;
+}
+
+/* ==================================================
+   ▼ ランキング脚注
+================================================== */
+
+.ranking-footnote {
+  margin: 8px 4px 0;
+  color: #888;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+ /* ========================================
+    料理情報
+ ======================================== */
+
+.ranking-recipe-info {
+  position: absolute;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  z-index: 3;
+}
+
+.ranking-recipe-image-area {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.ranking-recipe-image {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+/* ----------------------------------------
+   料理情報ポップアップ
+---------------------------------------- */
+
+.ranking-recipe-name {
+  position: absolute;
+  right: auto;
+  left: calc(100% + 6px);
+  top: 0;
+  bottom: auto;
+  transform: none;
+  z-index: 20;
+  width: max-content;
+  max-width: min(260px, calc(100vw - 32px));
+  box-sizing: border-box;
+  padding: 10px;
+  border-radius: 8px;
+  background: rgba(74, 64, 56, 0.95);
+  color: #fff8ed;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.ranking-recipe-title {
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.ranking-recipe-ingredient-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 10px;
+}
+
+.ranking-recipe-ingredient-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.ranking-recipe-ingredient-item img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+@media (hover: hover) {
+  .ranking-recipe-image-area:hover .ranking-recipe-name {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+.ranking-recipe-image-area.is-active .ranking-recipe-name {
+  opacity: 1;
+  visibility: visible;
+}
+
+.ranking-recipe-required-count {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+ /* ========================================
+    料理必要食材数ライン
+ ======================================== */
+
+.ranking-recipe-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 2px dashed #bd8050;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ranking-recipe-y-label {
+  position: absolute;
+  right: 5px;
+  transform: translateY(50%);
+  font-size: 12px;
+  font-weight: bold;
+  color: #bd8050;
+  white-space: nowrap;
+}
+
+/* ==================================================
+ ▼ スマートフォン
+================================================== */
+
+@media (max-width: 600px) {
+
+  .ranking-chart {
+    padding: 12px 8px;
+  }
+
+  .ranking-ingredient-info {
+    top: 10px;
+    right: 10px;
+    gap: 8px;
+    padding: 6px 12px 6px 6px;
+    position: static;
+    width: fit-content;
+    margin: 0 0 10px 0;
+  }
+
+  .ranking-ingredient-info img {
+    height: 45px;
+  }
+
+  .ranking-chart-body {
+    padding-top: 0;
+  }
+
+  .ranking-bar-area,
+  .ranking-label-area {
+    gap: 4px;
+  }
+
+  .ranking-bar-column {
+    flex-basis: 85px;
+    width: 85px;
+  }
+
+  .ranking-rank-label {
+    left: calc(50% - 36px);
+  }
+
+  .ranking-pokemon-info {
+    flex-basis: 85px;
+    width: 85px;
+  }
+
+  .ranking-bar {
+    width: 42px;
+  }
+
+  .ranking-pokemon-image {
+    width: 48px;
+    height: 48px;
+  }
+
+  .ranking-explanation {
+    width: 100%;
+  }
+}
+
+/* ----------------------------------------
+   PC版スクロールバー
+---------------------------------------- */
+
+@media (min-width: 601px) {
+
+  .ranking-chart-scroll {
+    /* Firefox */
+    scrollbar-width: thin;
+    scrollbar-color: #a58a6d #e9e3d9;
+  }
+
+  /* Chrome / Edge / Safari */
+  .ranking-chart-scroll::-webkit-scrollbar {
+    height: 10px;
+    width: 10px;
+  }
+
+  .ranking-chart-scroll::-webkit-scrollbar-track {
+    background: #e9e3d9;
+    border-radius: 10px;
+  }
+
+  .ranking-chart-scroll::-webkit-scrollbar-thumb {
+    background: #a58a6d;
+    border: 2px solid #e9e3d9;
+    border-radius: 10px;
+  }
+
+  .ranking-chart-scroll::-webkit-scrollbar-thumb:hover {
+    background: #806a4d;
+  }
+}

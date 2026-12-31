@@ -1,0 +1,822 @@
+/* ================================
+   全体設定
+================================ */
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 24px;
+  }
+}
+
+h2 {
+  font-size: 20px;
+  border-left: 6px solid #A8754F;
+  padding-left: 8px;
+  margin: 0 0 12px 0;
+}
+
+select,
+input,
+button {
+  width: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+  font-size: 16px;
+}
+
+/* ================================
+   セクション
+================================ */
+.section-block {
+  background: var(--color-base-section);
+  padding: 16px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+/* ==================================================
+   ▼ 食材カスタムドロップダウン
+================================================== */
+
+.custom-dropdown {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ----------------------------------------
+   選択ボタン
+---------------------------------------- */
+
+.custom-dropdown-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 12px;
+
+  border: 1px solid #a58b72;
+  border-radius: 7px;
+
+  background: #fffdf7;
+  color: #403a34;
+
+  font-size: 16px;
+  text-align: left;
+
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.custom-dropdown-toggle:hover {
+  background: #f3e9da;
+}
+
+/* 選択中の食材名 */
+
+.custom-dropdown-selected {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* 展開矢印 */
+
+.custom-dropdown-arrow {
+  flex-shrink: 0;
+  color: #80664e;
+  font-size: 13px;
+  transition: transform 0.2s;
+}
+
+/* 展開中 */
+
+.custom-dropdown.is-open .custom-dropdown-arrow {
+  transform: rotate(180deg);
+}
+
+/* ----------------------------------------
+   選択肢リスト
+---------------------------------------- */
+
+.custom-dropdown-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  width: 100%;
+  max-height: 240px;
+  overflow-y: auto;
+
+  border: 1px solid #a58b72;
+  border-radius: 7px;
+
+  background: #fffdf7;
+  box-shadow: 2px 4px 8px rgba(89, 64, 46, 0.2);
+
+  z-index: 100;
+}
+
+/* hidden属性を確実に反映 */
+
+.custom-dropdown-list[hidden] {
+  display: none;
+}
+
+/* ----------------------------------------
+   選択肢
+---------------------------------------- */
+
+.custom-dropdown-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  min-height: 42px;
+  padding: 6px 10px;
+
+  box-sizing: border-box;
+  border-bottom: 1px solid #eee5da;
+
+  color: #403a34;
+  font-size: 14px;
+
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.custom-dropdown-option:last-child {
+  border-bottom: none;
+}
+
+.custom-dropdown-option:hover {
+  background: #f3e9da;
+}
+
+/* 食材画像 */
+
+.custom-dropdown-option-image {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+/* 選択中の食材 */
+
+.custom-dropdown-option.is-selected {
+  background: #e8d8c5;
+  color: #59402e;
+  font-weight: bold;
+}
+
+/* キーボード操作時 */
+
+.custom-dropdown-option:focus-visible {
+  outline: 2px solid #875638;
+  outline-offset: -2px;
+}
+
+/* ----------------------------------------
+   スクロールバー
+---------------------------------------- */
+
+.custom-dropdown-list::-webkit-scrollbar {
+  width: 7px;
+}
+
+.custom-dropdown-list::-webkit-scrollbar-thumb {
+  background: #c5ad93;
+  border-radius: 5px;
+}
+
+.custom-dropdown-list::-webkit-scrollbar-track {
+  background: #f7f2e9;
+  border-radius: 5px;
+}
+
+/* ==================================================
+   ▼ 条件設定セクション全体
+================================================== */
+
+.section-setting {
+  margin-top: 16px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid #ded7ca;
+  background-color: #f7f2e9;
+  box-sizing: border-box;
+  transition: box-shadow 0.5s ease;
+}
+
+.section-setting.open {
+  box-shadow:
+    inset 3px 3px 6px #d3cbbb,
+    inset -3px -3px 6px #fffdf7;
+}
+
+/* ==================================================
+   ▼ セクション見出し
+================================================== */
+
+.section-title {
+  margin: 0;
+  padding: 7px 10px;
+  border-radius: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+  user-select: none;
+  cursor: pointer;
+  background-color: transparent;
+}
+
+/* ==================================================
+   ▼ 開閉アイコン
+================================================== */
+
+.section-title .toggle-icon {
+  color: #e53935;
+  transition: color 0.5s ease;
+}
+
+.section-title.open .toggle-icon {
+  color: #1e88e5;
+}
+
+/* ==================================================
+   ▼ 条件設定
+================================================== */
+
+#rankingConditionArea {
+  padding-top: 0;
+}
+
+.condition-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    "nature subskill"
+    "camp   subskill";
+  gap: 10px;
+}
+
+.nature-group {
+  grid-area: nature;
+}
+
+.subskill-group {
+  grid-area: subskill;
+}
+
+.camp-group {
+  grid-area: camp;
+}
+
+.nature-group,
+.camp-group {
+  align-self: start;
+}
+
+.condition-group {
+  padding: 15px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background-color: var(--section-bg);
+  min-width: 0;
+}
+
+.condition-title {
+  border-bottom: 1px solid var(--border-color);
+  font-size: 1rem;
+  font-weight: bold;
+  margin-top: 0;
+}
+
+.nature-group .condition-title {
+  margin-bottom: 4px;
+  padding-bottom: 4px;
+}
+
+.subskill-group .condition-title {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* ==================================================
+   ▼ 性格
+================================================== */
+
+.nature-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nature-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.nature-label {
+  flex-shrink: 0;
+  width: 55px;
+  font-weight: bold;
+}
+
+.nature-up {
+  color: #d45b4b;
+}
+
+.nature-down {
+  color: #4b83c5;
+}
+
+.nature-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 15px;
+}
+
+.nature-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* ==================================================
+   ▼ サブスキル
+================================================== */
+
+.subskill-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.subskill-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.subskill-table th,
+.subskill-table td {
+  padding: 8px 8px;
+  border: 1px solid var(--border-color);
+}
+
+.subskill-table thead th {
+  background-color: var(--header-bg);
+  color: var(--header-text);
+  font-weight: bold;
+}
+
+.subskill-table tbody th {
+  text-align: left;
+  white-space: nowrap;
+}
+
+.subskill-table input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.subskill-table .not-implemented {
+  color: #999;
+}
+
+.subskill-note {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  color: var(--text-color);
+  text-align: right;
+}
+
+/* ==================================================
+   ▼ キャンプチケット
+================================================== */
+
+.camp-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.camp-group .condition-title {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.toggle-control {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  background-color: #aaa;
+  border-radius: 26px;
+  transition: background-color 0.25s ease;
+}
+
+.toggle-slider::before {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  border-radius: 50%;
+  transition: transform 0.25s ease;
+  z-index: 1;
+}
+
+.toggle-slider::after {
+  content: "OFF";
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: lowercase;
+}
+
+.toggle-switch input:checked + .toggle-slider {
+  background-color: #A8754F;
+}
+
+.toggle-switch input:checked + .toggle-slider::before {
+  transform: translateX(22px);
+}
+
+.toggle-switch input:checked + .toggle-slider::after {
+  content: "ON";
+  left: 6px;
+  right: auto;
+}
+
+/* ==================================================
+   ▼ 設定ボタン
+================================================== */
+
+.condition-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 4px;
+}
+
+.condition-buttons button {
+  min-width: 100px;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#applyConditionBtn {
+  background-color: #A8754F;
+  color: #fff;
+}
+
+#applyConditionBtn:hover {
+  background-color: #875638;
+}
+
+#clearConditionBtn {
+  background-color: #888;
+  color: white;
+}
+
+/* ==================================================
+   ▼ 媒体対応(条件設定)
+================================================== */
+
+@media (min-width: 601px) {
+
+  .condition-layout {
+    grid-template-rows: min-content min-content;
+    align-content: start;
+    row-gap: 0;
+  }
+
+  .nature-group,
+  .camp-group {
+    align-self: start;
+  }
+
+  .nature-settings {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+
+  .condition-layout {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "nature"
+      "subskill"
+      "camp";
+    gap: 0;
+  }
+
+  .condition-group {
+    padding: 12px;
+  }
+
+  .nature-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .nature-options {
+    gap: 10px 6px;
+  }
+
+  .condition-buttons {
+    gap: 10px;
+  }
+
+  .condition-buttons button {
+    flex: 1;
+    min-width: 0;
+    padding: 10px;
+  }
+}
+
+/* ==================================================
+   ▼ 詳細パネル全体
+================================================== */
+
+.pokemon-detail {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 6px;
+  box-sizing: border-box;
+}
+
+.ranking-detail-area {
+  position: absolute;
+  top: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  width: 90%;
+  max-width: 450px;
+  display: flex;
+  justify-content: center;
+}
+
+.ranking-detail-area .pokemon-detail {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  padding: 20px 6px;
+  background: #f7f2e9;
+  border: 2px solid #8b7967;
+  border-radius: 12px;
+  box-shadow:
+    4px 4px 6px rgba(0, 0, 0, 0.3);
+  box-sizing: border-box;
+}
+
+/* ==================================================
+   ▼ ポケモン情報
+================================================== */
+
+.pokemon-detail-profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.pokemon-detail-image {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+}
+
+.pokemon-detail-name {
+  width: 6em;
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* ==================================================
+   ▼ 詳細情報
+================================================== */
+
+.pokemon-detail-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.pokemon-detail-label {
+  margin: 0 0 5px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+/* ==================================================
+   ▼ 代表食材構成
+================================================== */
+
+.representative-ingredients {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.representative-ingredient {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.representative-ingredient img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.other-pattern-count {
+  margin: 4px 0 0;
+  font-size: 0.75rem;
+}
+
+/* ==================================================
+   ▼ 食材ごとの個数
+================================================== */
+
+.ingredient-counts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ingredient-count-item {
+  display: flex;
+  align-items: center;
+  gap: 0px;
+  width: fit-content;
+  padding: 4px 7px;
+  border-radius: 6px;
+  background-color: var(--color-base-section);
+  font-size: 0.8rem;
+}
+
+.ingredient-count-item img {
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
+}
+
+.ingredient-count-item.target-ingredient {
+  border: 2px solid #875638;
+  background-color: #F3E9DA;
+  color: #59402E;
+  font-weight: bold;
+  box-shadow: 1px 2px 3px rgba(89, 64, 46, 0.3);
+}
+
+/* ==================================================
+   ▼ 詳細評価
+================================================== */
+
+.pokemon-detail-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.pokemon-detail-stat {
+  font-size: 0.8rem;
+}
+
+/* ==================================================
+   ▼ クローズボタン
+================================================== */
+
+.pokemon-detail-close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #80664e;
+  font-size: 27px;
+  font-weight: normal;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.pokemon-detail-close:hover {
+  background: #e8dfd2;
+}
+
+/* ==================================================
+   ▼ スマホ表示
+================================================== */
+
+@media (max-width: 600px) {
+
+  .custom-dropdown {
+    max-width: 100%;
+  }
+
+  .custom-dropdown-list {
+    max-height: 240px;
+  }
+
+  .custom-dropdown-option {
+    min-height: 44px;
+    font-size: 15px;
+  }
+
+  .custom-dropdown-option-image {
+    width: 32px;
+    height: 32px;
+  }
+
+  .pokemon-detail {
+    grid-template-columns: 90px minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .ranking-detail-area .pokemon-detail {
+      padding: 12px 6px;
+  }
+
+  .pokemon-detail-image {
+    width: 80px;
+    height: 80px;
+  }
+
+  .pokemon-detail-name {
+    width: 6em;
+    font-size: 0.85rem;
+  }
+
+  .representative-ingredient img {
+    width: 30px;
+    height: 30px;
+  }
+
+  .ingredient-count-item {
+    padding: 3px 5px;
+  }
+
+  .ingredient-name {
+    display: none;
+  }
+
+  .pokemon-detail-stats {
+    gap: 5px 12px;
+  }
+}
